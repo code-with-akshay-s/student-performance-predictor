@@ -1,4 +1,6 @@
 import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
 
 df = pd.read_csv("data/StudentPerformanceFactors.csv")
 
@@ -21,3 +23,9 @@ print(df.info())
 
 numeric_df = df.select_dtypes(include="number")
 print(numeric_df.head())
+
+print(numeric_df.corr())
+
+plt.figure(figsize=(8, 6))
+sns.heatmap(numeric_df.corr(), annot=True, cmap="coolwarm")
+plt.savefig("heatmap.png")
