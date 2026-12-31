@@ -1,6 +1,7 @@
 import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
 
 df = pd.read_csv("data/StudentPerformanceFactors.csv")
 
@@ -29,3 +30,16 @@ print(numeric_df.corr())
 plt.figure(figsize=(8, 6))
 sns.heatmap(numeric_df.corr(), annot=True, cmap="coolwarm")
 plt.savefig("heatmap.png")
+
+X = df.drop(columns=["Exam_Score"])
+y = df["Exam_Score"]
+
+print(X.shape)
+print(y.shape)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+print(X_train.shape, X_test.shape)
+print(y_train.shape, y_test.shape)
