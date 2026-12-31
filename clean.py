@@ -43,3 +43,13 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 print(X_train.shape, X_test.shape)
 print(y_train.shape, y_test.shape)
+
+print(X_train["Teacher_Quality"].unique())
+print(X_train["Gender"].unique())
+
+order_map = {"Low": 0, "Medium": 1, "High": 2}
+X_train["Teacher_Quality"] = X_train["Teacher_Quality"].map(order_map)
+print(X_train["Teacher_Quality"].head())
+
+X_test["Teacher_Quality"] = X_test["Teacher_Quality"].map(order_map)
+print(X_test["Teacher_Quality"].head())
