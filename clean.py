@@ -53,3 +53,17 @@ print(X_train["Teacher_Quality"].head())
 
 X_test["Teacher_Quality"] = X_test["Teacher_Quality"].map(order_map)
 print(X_test["Teacher_Quality"].head())
+
+for col in X_train.select_dtypes(exclude="number").columns:
+    print(col, X_train[col].unique())
+
+cols = ["Parental_Involvement", "Access_to_Resources",
+        "Motivation_Level", "Family_Income"]
+
+for col in cols:
+    X_train[col] = X_train[col].map(order_map)
+    X_test[col] = X_test[col].map(order_map)
+
+print(X_train.isna().sum().sum())
+print(X_test.isna().sum().sum())
+print(X_test["Motivation_Level"].head())
