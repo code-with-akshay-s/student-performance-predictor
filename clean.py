@@ -94,11 +94,9 @@ education_map = {
     "Postgraduate": 2
 }
 
-# Peer Influence
 X_train["Peer_Influence"] = X_train["Peer_Influence"].map(peer_map)
 X_test["Peer_Influence"] = X_test["Peer_Influence"].map(peer_map)
 
-# Parental Education Level
 X_train["Parental_Education_Level"] = X_train["Parental_Education_Level"].map(education_map)
 X_test["Parental_Education_Level"] = X_test["Parental_Education_Level"].map(education_map)
 
@@ -107,3 +105,29 @@ print(X_test.isna().sum().sum())
 
 print(X_test["Peer_Influence"].head())
 print(X_test["Parental_Education_Level"].head())
+
+nominal_cols = [
+    "Extracurricular_Activities",
+    "Internet_Access",
+    "School_Type",
+    "Learning_Disabilities",
+    "Gender"
+]
+
+X_train = pd.get_dummies(
+    X_train,
+    columns=nominal_cols,
+    drop_first=True,
+    dtype=int
+)
+
+X_test = pd.get_dummies(
+    X_test,
+    columns=nominal_cols,
+    drop_first=True,
+    dtype=int
+)
+
+print(X_train.shape, X_test.shape)
+print(list(X_train.columns) == list(X_test.columns))
+print(X_train.select_dtypes(exclude="number").columns.tolist())
