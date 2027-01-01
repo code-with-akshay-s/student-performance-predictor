@@ -67,3 +67,43 @@ for col in cols:
 print(X_train.isna().sum().sum())
 print(X_test.isna().sum().sum())
 print(X_test["Motivation_Level"].head())
+
+distance_map = {
+    "Near": 0,
+    "Moderate": 1,
+    "Far": 2
+}
+
+X_train["Distance_from_Home"] = X_train["Distance_from_Home"].map(distance_map)
+
+X_test["Distance_from_Home"] = X_test["Distance_from_Home"].map(distance_map)
+
+print(X_train.isna().sum().sum())
+print(X_test.isna().sum().sum())
+print(X_test["Distance_from_Home"].head())
+
+peer_map = {
+    "Negative": 0,
+    "Neutral": 1,
+    "Positive": 2
+}
+
+education_map = {
+    "High School": 0,
+    "College": 1,
+    "Postgraduate": 2
+}
+
+# Peer Influence
+X_train["Peer_Influence"] = X_train["Peer_Influence"].map(peer_map)
+X_test["Peer_Influence"] = X_test["Peer_Influence"].map(peer_map)
+
+# Parental Education Level
+X_train["Parental_Education_Level"] = X_train["Parental_Education_Level"].map(education_map)
+X_test["Parental_Education_Level"] = X_test["Parental_Education_Level"].map(education_map)
+
+print(X_train.isna().sum().sum())
+print(X_test.isna().sum().sum())
+
+print(X_test["Peer_Influence"].head())
+print(X_test["Parental_Education_Level"].head())
