@@ -2,6 +2,8 @@ import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error
+from sklearn.linear_model import LinearRegression
 
 df = pd.read_csv("data/StudentPerformanceFactors.csv")
 
@@ -131,3 +133,26 @@ X_test = pd.get_dummies(
 print(X_train.shape, X_test.shape)
 print(list(X_train.columns) == list(X_test.columns))
 print(X_train.select_dtypes(exclude="number").columns.tolist())
+
+baseline_value = y_train.mean()
+print(baseline_value)
+
+baseline_predictions = [baseline_value] * len(y_test)
+
+baseline_mae = mean_absolute_error(y_test, baseline_predictions)
+
+print(baseline_mae)
+
+model = LinearRegression()
+
+model.fit(X_train, y_train)
+
+predictions = model.predict(X_test)
+
+model_mae = mean_absolute_error(y_test, predictions)
+
+print("Baseline MAE:", baseline_mae)
+print("Linear Regression MAE:", model_mae)
+
+coefs = pd.Series(model.coef_, index=X_train.columns).sort_values()
+print(coefs)
