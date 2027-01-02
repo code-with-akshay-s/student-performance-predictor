@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_absolute_error
 from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, r2_score
 
 df = pd.read_csv("data/StudentPerformanceFactors.csv")
 
@@ -156,3 +157,12 @@ print("Linear Regression MAE:", model_mae)
 
 coefs = pd.Series(model.coef_, index=X_train.columns).sort_values()
 print(coefs)
+
+# R² for Linear Regression
+model_r2 = r2_score(y_test, predictions)
+
+# R² for Baseline
+baseline_r2 = r2_score(y_test, baseline_predictions)
+
+print("Linear Regression R²:", model_r2)
+print("Baseline R²:", baseline_r2)
